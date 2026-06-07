@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Офисный Дэшборд</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-logo">Office Dashboard</div>
+    <div class="header-controls">
+      <button id="theme-toggle" class="btn-icon" title="Тёмная/светлая тема"></button>
+      <div class="status-indicator">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">инициализация...</span>
+      </div>
+      <span id="last-update"></span>
+    </div>
+  </header>
+
+  <main class="dashboard-grid">
+
+    <div class="widget widget--clock" id="widget-clock">
+      <div class="widget__header">
+        <span class="widget__icon"></span>
+        <span class="widget__title">Время</span>
+      </div>
+      <div class="widget__body">
+        <div class="clock__time" id="clock-time">--:--:--</div>
+        <div class="clock__date" id="clock-date">загрузка...</div>
+        <div class="clock__tz">UTC+6 · Бишкек</div>
+      </div>
+    </div>
+
+    <div class="widget widget--weather" id="widget-weather">
+      <div class="widget__header">
+        <span class="widget__icon"></span>
+        <span class="widget__title">Погода</span>
+        <span class="widget__city" id="weather-city">Бишкек</span>
+        <div class="spinner" id="weather-spinner"></div>
+      </div>
+      <div class="widget__body" id="weather-body">
+        <div class="skeleton-loader"></div>
+      </div>
+    </div>
+
+    <div class="widget widget--currency" id="widget-currency">
+      <div class="widget__header">
+        <span class="widget__icon"></span>
+        <span class="widget__title">Курсы валют</span>
+        <div class="spinner" id="currency-spinner"></div>
+      </div>
+      <div class="widget__body" id="currency-body">
+        <div class="skeleton-loader"></div>
+      </div>
+    </div>
+
+    <div class="widget widget--chart" id="widget-chart">
+      <div class="widget__header">
+        <span class="widget__icon"></span>
+        <span class="widget__title"></span>
+      </div>
+      <div class="widget__body">
+        <canvas id="currency-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="widget widget--news" id="widget-news">
+      <div class="widget__header">
+        <span class="widget__icon"></span>
+        <span class="widget__title">Последние новости</span>
+        <div class="spinner" id="news-spinner"></div>
+      </div>
+      <div class="widget__body" id="news-body">
+        <div class="skeleton-loader"></div>
+      </div>
+    </div>
+
+    <div class="widget widget--github" id="widget-github">
+      <div class="widget__header">
+        <span class="widget__icon"></span>
+        <span class="widget__title">GitHub</span>
+        <div class="spinner" id="github-spinner"></div>
+      </div>
+      <div class="widget__body" id="github-body">
+        <div class="skeleton-loader"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="widgets/clock.js"></script>
+  <script src="widgets/weather.js"></script>
+  <script src="widgets/currency.js"></script>
+  <script src="widgets/news.js"></script>
+  <script src="widgets/github.js"></script>
+  <script src="chart-setup.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
